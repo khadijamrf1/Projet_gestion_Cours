@@ -1,0 +1,369 @@
+/* ============================================
+   PROF DASHBOARD - DESIGN ÉTUDIANT
+   ============================================ */
+
+/* ==================== GLOBAL ==================== */
+:host {
+  display: flex;
+  height: 100vh;
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  background: #f8f9fa;
+  font-size: 16px; /* texte légèrement plus grand */
+}
+
+/* ==================== SIDEBAR ==================== */
+.sidebar {
+  width: 260px;
+  background: linear-gradient(180deg, #1a73e8 0%, #1557b0 100%);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 4px 0 12px rgba(0,0,0,0.1);
+  position: fixed;
+  left: 0; top: 0; bottom: 0;
+  z-index: 100;
+}
+
+.logo {
+  padding: 32px 24px;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+.logo h2 {
+  margin: 0;
+  font-size: 30px; /* plus grand */
+  font-weight: 600;
+}
+
+.nav-menu {
+  list-style: none;
+  padding: 24px 0;
+  margin: 0;
+  flex: 1;
+}
+
+.nav-item {
+  padding: 16px 24px; /* plus grand */
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px; /* plus grand */
+  font-weight: 500;
+  color: rgba(255,255,255,.85);
+  border-left: 4px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.nav-item span {
+  font-size: 22px;
+  width: 28px;
+  display: inline-block;
+  text-align: center;
+}
+
+.nav-item:hover {
+  background: rgba(255,255,255,.1);
+  color: white;
+}
+
+.nav-item.active {
+  background: rgba(255,255,255,.15);
+  color: white;
+  border-left-color: white;
+  font-weight: 600;
+}
+
+/* ==================== MAIN CONTENT ==================== */
+.main-content {
+  flex: 1;
+  margin-left: 260px;
+  padding: 40px;
+  overflow-y: auto;
+  background: linear-gradient(to bottom, #f8f9fa 0%, #ffffff 100%);
+  min-height: 100vh;
+}
+
+/* ==================== PAGE HEADER ==================== */
+.page-header {
+  margin-bottom: 40px;
+  padding-bottom: 24px;
+  border-bottom: 2px solid #e8eaed;
+}
+
+.page-title h1 {
+  font-size: 38px; /* plus grand */
+  font-weight: 400;
+  margin: 0 0 8px 0;
+  letter-spacing: -0.5px;
+}
+
+.page-title p {
+  font-size: 18px; /* plus grand */
+  color: #5f6368;
+  margin: 0;
+  font-weight: 400;
+}
+
+/* ==================== FORM CARD ==================== */
+.form-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 36px;
+  margin-bottom: 40px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.form-header h3 {
+  margin: 0 0 8px;
+  font-size: 22px; /* plus grand */
+}
+
+.form-header p {
+  font-size: 16px; /* plus grand */
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.form-field label {
+  font-size: 16px; /* plus grand */
+  font-weight: 500;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.form-field input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 16px; /* plus grand */
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-actions {
+  margin-top: 24px;
+  display: flex;
+  gap: 14px;
+}
+
+/* ==================== BUTTONS ==================== */
+.btn {
+  padding: 12px 22px;
+  border-radius: 8px;
+  border: none;
+  font-size: 16px; /* plus grand */
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #1a73e8 0%, #4285f4 100%);
+  color: white;
+  box-shadow: 0 2px 6px rgba(26,115,232,0.3);
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #1557b0 0%, #1a73e8 100%);
+  box-shadow: 0 4px 10px rgba(26,115,232,0.4);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: #ccc;
+  color: #333;
+}
+
+/* ==================== MODULES GRID ==================== */
+.modules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 26px;
+}
+
+/* ==================== EMPTY STATE ==================== */
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 80px 32px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.empty-icon {
+  font-size: 80px; /* plus grand */
+  margin-bottom: 20px;
+  opacity: 0.5;
+}
+
+.empty-state h4 {
+  font-size: 24px; /* plus grand */
+  font-weight: 500;
+  color: #202124;
+  margin: 0 0 12px 0;
+}
+
+.empty-state p {
+  font-size: 16px; /* plus grand */
+  color: #5f6368;
+  margin: 0;
+}
+
+/* ==================== MODULE CARD ==================== */
+.module-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+  border: 1px solid #e8eaed;
+}
+
+.module-card:hover {
+  box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+  transform: translateY(-4px);
+  border-color: #1a73e8;
+}
+
+.module-header {
+  background: linear-gradient(135deg, #1a73e8 0%, #4285f4 100%);
+  padding: 36px 24px;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.module-icon {
+  font-size: 60px; /* plus grand */
+}
+
+.module-body {
+  padding: 28px;
+}
+
+.module-name {
+  font-size: 22px; /* plus grand */
+  font-weight: 500;
+  margin: 0 0 14px 0;
+}
+
+.module-description {
+  font-size: 16px; /* plus grand */
+  color: #5f6368;
+  margin: 0 0 22px 0;
+}
+
+/* Footer & actions */
+.module-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-top: 18px;
+  border-top: 1px solid #f1f3f4;
+}
+
+.module-meta {
+  display: flex;
+  gap: 18px;
+}
+
+.meta-item {
+  font-size: 15px; /* plus grand */
+  color: #5f6368;
+}
+
+.module-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.action-btn {
+  padding: 12px 22px;
+  border-radius: 8px;
+  font-size: 15px; /* plus grand */
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.action-btn-edit {
+  background: linear-gradient(135deg, #1a73e8 0%, #4285f4 100%);
+  color: white;
+}
+
+.action-btn-delete {
+  background: #ea4335;
+  color: white;
+}
+
+/* ==================== MODAL ==================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-window {
+  background: white;
+  border-radius: 16px;
+  max-width: 1000px;
+  width: 100%;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-header {
+  padding: 28px 36px;
+  border-bottom: 1px solid #e8eaed;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-header h2 {
+  font-size: 26px; /* plus grand */
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 26px; /* plus grand */
+  cursor: pointer;
+}
+
+.modal-body {
+  padding: 36px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 1024px) {
+  .sidebar { width: 220px; }
+  .main-content { margin-left: 220px; padding: 32px 24px; }
+  .modules-grid { grid-template-columns: repeat(auto-fill,minmax(300px,1fr)); }
+}
+
+@media (max-width: 768px) {
+  .sidebar { width: 70px; }
+  .main-content { margin-left: 70px; padding: 24px 16px; }
+  .modules-grid { grid-template-columns: 1fr; }
+}

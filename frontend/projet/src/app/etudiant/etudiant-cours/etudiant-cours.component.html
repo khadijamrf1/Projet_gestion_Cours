@@ -1,0 +1,81 @@
+<!-- src/app/etudiant/etudiant-cours/etudiant-cours.component.html -->
+
+<div class="cours-container">
+  
+  <!-- En-tête -->
+  <div class="header">
+    <h2>📚 Mes Cours</h2>
+  </div>
+
+  <!-- Message d'erreur -->
+  <div *ngIf="messageErreur" class="alert alert-error">
+    ❌ {{ messageErreur }}
+  </div>
+
+  <!-- Chargement -->
+  <div *ngIf="chargement" class="loading">
+    <div class="spinner"></div>
+    <p>Chargement des cours...</p>
+  </div>
+
+  <!-- Liste des cours -->
+  <div *ngIf="!chargement && !coursSelectionne" class="cours-grid">
+    
+    <!-- Message si aucun cours -->
+    <div *ngIf="cours.length === 0" class="no-data">
+      <div class="no-data-icon">📖</div>
+      <h3>Aucun cours disponible</h3>
+      <p>Votre professeur n'a pas encore ajouté de cours pour ce module</p>
+    </div>
+
+    <!-- Cartes des cours -->
+    <div *ngFor="let c of cours" class="cours-card" (click)="afficherCours(c)">
+      <div class="cours-icon">📄</div>
+      <div class="badge-pdf">PDF</div>
+      <h3>{{ c.name }}</h3>
+      
+      
+    </div>
+  </div>
+
+  <!-- Détails du cours sélectionné -->
+  <div *ngIf="coursSelectionne" class="cours-details">
+    
+    <!-- Bouton retour -->
+    <button class="btn-retour" (click)="fermerDetails()">
+      ← Retour à la liste
+    </button>
+
+    <!-- Contenu du cours -->
+    <div class="details-content">
+      
+      <!-- En-tête -->
+      <div class="details-header">
+        <h1>{{ coursSelectionne.name }}</h1>
+        <div class="details-meta">
+          <span>📅 {{ coursSelectionne.datePublication | date:'dd/MM/yyyy à HH:mm' }}</span>
+        </div>
+      </div>
+
+      
+
+      
+      </div>
+
+      <!-- PDF -->
+      <div *ngIf="coursSelectionne.pdfPath" class="details-section pdf-section">
+        <h3>📄 Document PDF</h3>
+        <div class="pdf-actions">
+          <button class="btn-download" (click)="telechargerPdf(coursSelectionne)">
+            📥 Télécharger le PDF
+          </button>
+          <a [href]="getPdfUrl(coursSelectionne)" target="_blank" class="btn-view">
+            👁️ Voir en ligne
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+

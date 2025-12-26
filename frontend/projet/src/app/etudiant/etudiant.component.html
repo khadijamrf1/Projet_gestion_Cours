@@ -1,0 +1,94 @@
+<aside class="sidebar">
+    <div class="logo">
+        <h2>📚 ILIA</h2>
+    </div>
+    <ul class="nav-menu">
+        <li class="nav-item active"><span>📁</span> Mes Modules</li>
+        <li class="nav-item"><span>📖</span> Mes Cours</li>
+        <li class="nav-item"><span>📊</span> Mes Notes</li>
+        <li class="nav-item"><span>📅</span> Planning</li>
+        <li class="nav-item"><span>⚙️</span> Paramètres</li>
+    </ul>
+</aside>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main class="main-content">
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="page-title">
+            <h1>Mes Modules</h1>
+            <p>Explorez vos modules et accédez aux cours</p>
+        </div>
+    </div>
+
+    <!-- Loading -->
+    <div *ngIf="loading" class="loading">
+        <div class="spinner"></div>
+        <p>Chargement des modules...</p>
+    </div>
+
+    <!-- Error -->
+    <div *ngIf="error" class="error-message">
+        {{ error }}
+    </div>
+
+    <!-- Modules Section -->
+    <div *ngIf="!loading && !error">
+        <div class="section-header">
+            <h2 class="section-title">
+                Modules disponibles
+                <span class="module-count">{{ modules.length }}</span>
+            </h2>
+        </div>
+
+        <div class="modules-grid">
+
+            <div class="empty-state" *ngIf="modules.length === 0">
+                <div class="empty-icon">📭</div>
+                <h4>Aucun module disponible</h4>
+                <p>Les modules apparaîtront ici une fois qu'ils seront créés par vos professeurs</p>
+            </div>
+
+            <div class="module-card" *ngFor="let module of modules">
+                <div class="module-header">
+                    <div class="module-icon">📁</div>
+                </div>
+
+                <div class="module-body">
+                    <h3 class="module-name">{{ module.name }}</h3>
+                    <p class="module-description">{{ module.description }}</p>
+
+                    <div class="module-footer">
+                        <div class="module-meta">
+                            <span class="meta-item">📚 Module #{{ module.id }}</span>
+                        </div>
+
+                        <div class="module-actions">
+                            <button class="action-btn action-btn-primary" 
+                                    (click)="afficherCoursModule(module.id!)">
+                                <span>📖</span> Voir les cours
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- ===== MODAL COURS (CENTRÉ) ===== -->
+<div class="modal-overlay" *ngIf="moduleSelectionne">
+
+    <div class="modal-window">
+
+        <div class="modal-header">
+            <h2>📚 Cours du module</h2>
+            <button class="modal-close" (click)="fermerCours()">✖</button>
+        </div>
+
+        <div class="modal-body">
+            <app-etudiant-cours [moduleId]="moduleSelectionne"></app-etudiant-cours>
+        </div>
+
+    </div>

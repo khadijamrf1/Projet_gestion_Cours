@@ -1,0 +1,105 @@
+<div class="cours-container">
+  <!-- En-tête -->
+  <div class="header">
+    <h2>📚 Gestion des Cours</h2>
+    <button class="btn-primary" (click)="toggleFormulaire()">
+      {{ afficherFormulaire ? '❌ Annuler' : '➕ Ajouter un cours' }}
+    </button>
+  </div>
+
+  <!-- Messages de notification -->
+  <div *ngIf="messageSucces" class="alert alert-success">
+    ✅ {{ messageSucces }}
+  </div>
+  <div *ngIf="messageErreur" class="alert alert-error">
+    ❌ {{ messageErreur }}
+  </div>
+
+  <!-- Formulaire d'ajout de cours -->
+  <div *ngIf="afficherFormulaire" class="form-container">
+    <h3>Nouveau Cours</h3>
+    <form (ngSubmit)="ajouterCours()">
+      <!-- Titre du cours -->
+      <div class="form-group">
+        <label for="titre">📝 Titre du cours *</label>
+        <input 
+          type="text" 
+          id="titre" 
+          [(ngModel)]="nouveauCours.name" 
+          name="titre"
+          placeholder="Ex: Introduction à Angular"
+          required
+        />
+      </div>
+
+      <!-- Upload PDF -->
+      <div class="form-group">
+        <label for="pdfFile">📎 Fichier PDF *</label>
+        <div class="file-input-wrapper">
+          <input 
+            type="file" 
+            id="pdfFile" 
+            (change)="onFileSelected($event)"
+            accept="application/pdf"
+            required
+          />
+          <div *ngIf="nomFichier" class="file-selected">
+            ✅ Fichier sélectionné : <strong>{{ nomFichier }}</strong>
+          </div>
+        </div>
+        <small class="help-text">Format accepté : PDF uniquement (max 10MB)</small>
+      </div>
+
+      <!-- Boutons d'action -->
+      <div class="form-actions">
+        <button 
+          type="submit" 
+          class="btn-primary"
+          [disabled]="envoiEnCours"
+        >
+          {{ envoiEnCours ? '⏳ Envoi en cours...' : '✅ Ajouter le cours' }}
+        </button>
+        <button 
+          type="button" 
+          class="btn-secondary" 
+          (click)="toggleFormulaire()"
+          [disabled]="envoiEnCours"
+        >
+          Annuler
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Liste des cours existants -->
+  <div class="cours-list">
+    <div *ngIf="cours.length === 0" class="no-data">
+      📭 Aucun cours ajouté pour ce module
+    </div>
+
+    <div *ngFor="let c of cours" class="cours-card">
+      <!-- En-tête de la carte -->
+      <div class="cours-header">
+        <div class="cours-title">
+          <h3>{{ c.name }}</h3>
+          <span class="badge">PDF</span>
+        </div>
+        <button class="btn-delete" (click)="supprimerCours(c.id!)">
+          🗑️
+        </button>
+      </div>
+
+      <!-- Lien PDF -->
+      <div class="cours-pdf" *ngIf="c.pdfPath">
+        <a [href]="getPdfUrl(c)" target="_blank" class="btn-pdf">
+          📄 Voir le PDF
+        </a>
+      </div>
+
+      <!-- Footer avec date -->
+      <div class="cours-footer">
+        <small>📅 Créé le : {{ c.datePublication | date:'dd/MM/yyyy à HH:mm' }}</small>
+      </div>
+    </div>
+  </div>
+</div>

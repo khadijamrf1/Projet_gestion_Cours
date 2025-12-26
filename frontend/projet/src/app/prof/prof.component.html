@@ -1,0 +1,113 @@
+<!-- ===== SIDEBAR ===== -->
+<aside class="sidebar">
+    <div class="logo">
+        <h2>📚 ILIA</h2>
+    </div>
+    <ul class="nav-menu">
+        <li class="nav-item active"><span>📁</span> Mes Modules</li>
+        <li class="nav-item"><span>📝</span> Mes Cours</li>
+        <li class="nav-item"><span>👥</span> Étudiants</li>
+        <li class="nav-item"><span>📊</span> Statistiques</li>
+        <li class="nav-item"><span>⚙️</span> Paramètres</li>
+    </ul>
+</aside>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main class="main-content">
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="page-title">
+            <h1>Gestion des Modules</h1>
+            <p>Créez et organisez vos modules d'enseignement</p>
+        </div>
+    </div>
+
+    <!-- Nouveau Module -->
+    <div class="form-card">
+        <div class="form-header">
+            <h3>Nouveau Module</h3>
+            <p>Remplissez les informations pour créer un nouveau module</p>
+        </div>
+
+        <div class="form-grid">
+            <div class="form-field">
+                <label>Nom du module *</label>
+                <input type="text" [(ngModel)]="newModule.name">
+            </div>
+
+            <div class="form-field full-width">
+                <label>Description</label>
+                <input type="text" [(ngModel)]="newModule.description">
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button class="btn btn-secondary" *ngIf="editModuleId" (click)="cancelEdit()">Annuler</button>
+            <button class="btn btn-primary" *ngIf="!editModuleId" (click)="addModule()">✓ Créer le module</button>
+            <button class="btn btn-primary" *ngIf="editModuleId" (click)="updateModule()">✓ Enregistrer</button>
+        </div>
+    </div>
+
+    <!-- Modules Section -->
+    <div class="section-header">
+        <h2 class="section-title">
+            Mes Modules
+            <span class="module-count">{{ modules.length }}</span>
+        </h2>
+    </div>
+
+    <div class="modules-grid">
+
+        <div class="empty-state" *ngIf="modules.length === 0">
+            <div class="empty-icon">📭</div>
+            <h4>Aucun module créé</h4>
+            <p>Commencez par créer votre premier module d'enseignement</p>
+        </div>
+
+        <div class="module-card" *ngFor="let module of modules">
+            <div class="module-header">
+                <div class="module-icon">📁</div>
+            </div>
+
+            <div class="module-body">
+                <h3 class="module-name">{{ module.name }}</h3>
+                <p class="module-description">{{ module.description }}</p>
+
+                <div class="module-footer">
+                    <div class="module-meta">
+                        <span class="meta-item">📝 0 cours</span>
+                        <span class="meta-item">👥 0 élèves</span>
+                    </div>
+
+                    <div class="module-actions">
+                        <button class="action-btn action-btn-edit" (click)="editModule(module)">✏️</button>
+                        <button class="action-btn action-btn-delete" (click)="deleteModule(module.id!)">🗑️</button>
+                        <button class="action-btn action-btn-edit"
+                                (click)="afficherCoursModule(module.id!)">
+                            📄
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- ===== MODAL COURS (CENTRÉ) ===== -->
+<div class="modal-overlay" *ngIf="moduleSelectionne">
+
+    <div class="modal-window">
+
+        <div class="modal-header">
+            <h2>📚 Cours du module</h2>
+            <button class="modal-close" (click)="fermerCours()">✖</button>
+        </div>
+
+        <div class="modal-body">
+            <app-prof-cours [moduleId]="moduleSelectionne"></app-prof-cours>
+        </div>
+
+    </div>
+
+</div>
