@@ -53,9 +53,9 @@ public class SecurityConfig {
             )
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/api/auth/**").permitAll()
-                //.requestMatchers("/prof/**").hasAuthority("ROLE_PROF") 
-                   .requestMatchers("/prof/cours/etudiant/**").permitAll()// ✅ Changé en hasAuthority
-               //.requestMatchers("/etudiant/**").hasAuthority("ROLE_ETUDIANT") // ✅ Changé en hasAuthority
+                .requestMatchers("/prof/**").hasAuthority("ROLE_PROF") 
+                   .requestMatchers("/prof/cours/etudiant/**").permitAll()
+               .requestMatchers("/etudiant/**").hasAuthority("ROLE_ETUDIANT") 
                 .anyRequest().authenticated()
             )
             .sessionManagement(session -> session
