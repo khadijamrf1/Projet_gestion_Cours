@@ -31,7 +31,7 @@ public class AuthController {
         Map<String, Object> response = new HashMap<>();
 
         try {
-            // ✅ 1. Authentifier l'utilisateur
+           
             Authentication authentication = authenticationManager.authenticate(
                     new UsernamePasswordAuthenticationToken(
                             credentials.get("nom"),
@@ -39,17 +39,16 @@ public class AuthController {
                     )
             );
 
-            // ✅ 2. SAUVEGARDER dans le SecurityContext
+           
             SecurityContextHolder.getContext().setAuthentication(authentication);
             
-            // ✅ 3. SAUVEGARDER la session HTTP
+        
             HttpSession session = request.getSession(true);
             session.setAttribute(
                 HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY,
                 SecurityContextHolder.getContext()
             );
 
-            // ✅ 4. Récupérer les infos utilisateur
             users user = userRepository.findByNom(credentials.get("nom"))
                     .orElseThrow(() -> new RuntimeException("Utilisateur non trouvé"));
 
