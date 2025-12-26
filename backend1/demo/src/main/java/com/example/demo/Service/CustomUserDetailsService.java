@@ -25,11 +25,10 @@ public class CustomUserDetailsService implements UserDetailsService {
         users user = userRepository.findByNom(username)
                 .orElseThrow(() -> new UsernameNotFoundException("Utilisateur non trouvé: " + username));
         
-        // ✅ Log pour debug
+        
         String roleName = user.getRole().getNom();
         System.out.println("🔹 Chargement utilisateur: " + user.getNom() + " - Rôle: " + roleName);
         
-        // ✅ Retourner l'authority SANS le préfixe ROLE_
         return new org.springframework.security.core.userdetails.User(
                 user.getNom(), 
                 user.getPassword(), 
@@ -37,7 +36,7 @@ public class CustomUserDetailsService implements UserDetailsService {
                 true,  // accountNonExpired
                 true,  // credentialsNonExpired
                 true,  // accountNonLocked
-                List.of(new SimpleGrantedAuthority(roleName)) // ✅ Sans "ROLE_"
+                List.of(new SimpleGrantedAuthority(roleName)) 
         );
     }
 }
