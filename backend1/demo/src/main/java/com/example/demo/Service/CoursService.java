@@ -36,7 +36,7 @@ public class CoursService {
         }
     }
 
-    // ✅ PROF : ajouter un cours avec PDF
+    // ajouter un cours avec PDF
     public Cours ajouterCoursAvecPdf(Long moduleId, String name, MultipartFile pdf) {
 
         Module module = moduleRepository.findById(moduleId)
@@ -62,12 +62,12 @@ public class CoursService {
         return coursRepository.save(cours);
     }
 
-    // ✅ PROF : supprimer un cours
+    //  supprimer un cours
     public void supprimerCours(Long coursId) {
         coursRepository.deleteById(coursId);
     }
 
-    // 👀 ETUDIANT : voir les cours d’un module
+    // voir les cours d’un module
     public List<Cours> getCoursByModule(Long moduleId) {
         return coursRepository.findByModuleId(moduleId);
     }
