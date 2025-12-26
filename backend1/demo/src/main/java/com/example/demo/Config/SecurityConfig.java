@@ -38,7 +38,6 @@ public class SecurityConfig {
         return config.getAuthenticationManager();
     }
 
-    // ✅ AJOUT CRUCIAL : Repository pour sauvegarder le contexte en session
     @Bean
     public SecurityContextRepository securityContextRepository() {
         return new HttpSessionSecurityContextRepository();
